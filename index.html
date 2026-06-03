@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JL MATH</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Tela de Boas-vindas -->
+    <div id="welcome-screen" class="modal">
+        <div class="modal-content">
+            <h2>Bem-vindo ao JL MATH!</h2>
+            <p>Digite seu nome para começar:</p>
+            <input type="text" id="player-name-input" placeholder="Seu Nome" autofocus>
+            <button id="start-game-btn" class="play-btn">Começar Jogar</button>
+        </div>
+    </div>
+
+    <div id="game-container" class="hidden">
+        <div class="top-bar">
+            <div class="header-title">
+                <span>JL MATH</span>
+            </div>
+            <div class="user-info">
+                <span>Jogador: <strong id="player-name">---</strong></span>
+                <button id="logout-btn">Sair</button>
+            </div>
+        </div>
+
+        <!-- Cabeçalho com Status -->
+        <header id="game-header">
+            <div class="status-item">
+                <span class="label">Vidas:</span>
+                <div id="lives-container">
+                    <img src="https://emojiapi.dev/api/v1/heart_suit/64.png" class="ios-emoji" alt="heart">
+                    <img src="https://emojiapi.dev/api/v1/heart_suit/64.png" class="ios-emoji" alt="heart">
+                    <img src="https://emojiapi.dev/api/v1/heart_suit/64.png" class="ios-emoji" alt="heart">
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="label">Nível:</span>
+                <span id="current-level-display">Iniciante</span>
+            </div>
+            <div class="status-item progress-status">
+                <span class="label">Progresso: <span id="progress-percent">0%</span></span>
+                <div class="progress-bar-container">
+                    <div id="progress-bar-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tela de Seleção de Níveis -->
+        <main id="level-selection" class="screen">
+            <div class="hero-section">
+                <h1>Escolha seu Nível</h1>
+            </div>
+            <div class="levels-grid">
+                <div class="level-card" data-level="1">
+                    <div class="level-icon"><img src="https://emojiapi.dev/api/v1/glowing_star/64.png" class="ios-emoji-large" alt="star"></div>
+                    <h2>Iniciante</h2>
+                    <p>Somas e Subtrações</p>
+                    <button class="play-btn">Jogar</button>
+                </div>
+                <div class="level-card locked" data-level="2">
+                    <div class="level-icon"><img src="https://emojiapi.dev/api/v1/fire/64.png" class="ios-emoji-large" alt="fire"></div>
+                    <h2>Intermediário</h2>
+                    <p>Multiplicação e Divisão</p>
+                    <button class="play-btn" disabled>Bloqueado</button>
+                </div>
+                <div class="level-card locked" data-level="3">
+                    <div class="level-icon"><img src="https://emojiapi.dev/api/v1/trophy/64.png" class="ios-emoji-large" alt="trophy"></div>
+                    <h2>Avançado</h2>
+                    <p>Expressões Complexas</p>
+                    <button class="play-btn" disabled>Bloqueado</button>
+                </div>
+                <div class="level-card locked" data-level="4">
+                    <div class="level-icon"><img src="https://emojiapi.dev/api/v1/crown/64.png" class="ios-emoji-large" alt="crown"></div>
+                    <h2>Lendário</h2>
+                    <p>Desafio Supremo</p>
+                    <button class="play-btn" disabled>Bloqueado</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Tela de Jogo (Fases) -->
+        <main id="game-screen" class="screen hidden">
+            <div class="game-controls">
+                <button id="help-btn" class="secondary-btn">💡 Ajuda (<span id="help-count">5</span>)</button>
+            </div>
+            <div id="question-container">
+                <h2 id="question-text">Quanto é 5 + 3?</h2>
+                <div id="options-container">
+                    <!-- Botões de resposta serão gerados via JS -->
+                </div>
+            </div>
+            <div id="feedback-message" class="hidden"></div>
+        </main>
+
+        <!-- Modal de Ajuda -->
+        <div id="help-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>💡 Dica:</h2>
+                <div id="help-explanation" style="margin: 20px 0; line-height: 1.6; font-size: 1.1rem;">
+                    <!-- Explicação gerada via JS -->
+                </div>
+                <button id="close-help-btn" class="play-btn">Entendi!</button>
+            </div>
+        </div>
+
+        <!-- Modal de Nova Chance -->
+        <div id="chance-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Última Chance!</h2>
+                <p>Resolva este desafio para recuperar uma vida:</p>
+                <div id="chance-question"></div>
+                <input type="number" id="chance-input" placeholder="Sua resposta">
+                <button id="submit-chance">Validar</button>
+            </div>
+        </div>
+
+        <!-- Modal de Game Over / Vitória -->
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="result-title">Resultado</h2>
+                <p id="result-text">Mensagem de resultado.</p>
+                <div class="modal-buttons">
+                    <button id="next-level-btn" class="play-btn hidden">Próximo Nível</button>
+                    <button id="restart-btn">Menu Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão Nova Chance (aparece quando perde vidas) -->
+        <button id="nova-chance-btn" class="hidden">Nova Chance</button>
+    </div>
+
+    <!-- Painel de Admin Oculto -->
+    <div id="admin-modal" class="modal hidden">
+        <div class="modal-content admin-content">
+            <h2>Painel de Controle Secreto</h2>
+            <div class="admin-table-container">
+                <table id="admin-users-table">
+                    <thead>
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Senha</th>
+                            <th>Progresso</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-body">
+                        <!-- Preenchido via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <button id="close-admin-btn" class="play-btn">Fechar</button>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
